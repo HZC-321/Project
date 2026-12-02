@@ -1,6 +1,16 @@
 # 473 Project
 Scripts used to obtain results can be found in project_scripts.
 
+Run individual script:
+```bash
+bash (file name).sh
+```
+
+Run all:
+```bash
+bash project_scripts/PatchTST_ETTh1_baseline.sh && bash project_scripts/PatchTST_ETTm1_baseline.sh && bash project_scripts/Autoformer_ETTh1_baseline.sh && bash project_scripts/Autoformer_ETTm1_baseline.sh && bash project_scripts/iTransformer_ETTh1_baseline.sh && bash project_scripts/iTransformer_ETTm1_baseline.sh && bash project_scripts/PatchTST_ETTh1_patch_ablation.sh && bash project_scripts/PatchTST_ETTh1_lookback_ablation.sh && bash project_scripts/Weather_Finetune.sh && bash project_scripts/PatchTSTMultiRes_ETTh1.sh && bash project_scripts/PatchTST_ETTh1_patch_ablation_timing.sh && bash project_scripts/PatchTSTMultiRes_ETTh1_timing.sh
+```
+
 This project makes use of the Time Series Library repository.
 
 All contents of the library are credited to their respective owners.
