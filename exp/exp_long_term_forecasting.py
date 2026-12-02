@@ -86,6 +86,13 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
         train_steps = len(train_loader)
         early_stopping = EarlyStopping(patience=self.args.patience, verbose=True)
+        if self.args.pretrained_checkpoint:
+            state = torch.load(
+                self.args.pretrained_checkpoint,
+                map_location=self.device
+            )
+            self.model.load_state_dict(state)
+            print(f"Loaded pretrained weights from {self.args.pretrained_checkpoint}")
 
         model_optim = self._select_optimizer()
         criterion = self._select_criterion()
@@ -177,6 +184,8 @@ class Exp_Long_Term_Forecast(Exp_Basic):
         if not os.path.exists(folder_path):
             os.makedirs(folder_path)
 
+        inference_seconds = 0.0
+        inference_samples = 0
         self.model.eval()
         with torch.no_grad():
             for i, (batch_x, batch_y, batch_x_mark, batch_y_mark) in enumerate(test_loader):
@@ -189,12 +198,17 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 # decoder input
                 dec_inp = torch.zeros_like(batch_y[:, -self.args.pred_len:, :]).float()
                 dec_inp = torch.cat([batch_y[:, :self.args.label_len, :], dec_inp], dim=1).float().to(self.device)
+                
+                start_time = time.perf_counter()
                 # encoder - decoder
                 if self.args.use_amp:
                     with torch.cuda.amp.autocast():
                         outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
                 else:
                     outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
+                
+                inference_seconds += time.perf_counter() - start_time
+                inference_samples += batch_x.size(0)
 
                 f_dim = -1 if self.args.features == 'MS' else 0
                 outputs = outputs[:, -self.args.pred_len:, :]
@@ -225,6 +239,15 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     pd = np.concatenate((input[0, :, -1], pred[0, :, -1]), axis=0)
                     visual(gt, pd, os.path.join(folder_path, str(i) + '.pdf'))
 
+        if inference_samples == 0:
+            raise RuntimeError("No test samples were timed.")
+
+        ms_per_forecast = 1000 * inference_seconds / inference_samples
+        print(f"Inference latency: {ms_per_forecast:.4f} ms/forecast")
+
+        with open("inference_time_results.txt", "a") as f:
+            f.write(f"{setting}, {ms_per_forecast:.4f} ms/forecast\n")
+        
         preds = np.concatenate(preds, axis=0)
         trues = np.concatenate(trues, axis=0)
         print('test shape:', preds.shape, trues.shape)

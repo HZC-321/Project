@@ -1,0 +1,91 @@
+CHECKPOINT="checkpoints/long_term_forecast_ETTh1_96_96_baseline_1_PatchTST_ETTh1_ftM_sl96_ll48_pl96_dm16_nh4_el3_dl1_df128_expand2_dc4_fc3_ebtimeF_dtTrue_Horizon 96_0/checkpoint.pth"
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/weather/ \
+  --data_path weather.csv \
+  --model_id Weather_96_96_finetune_seed1 \
+  --model PatchTST \
+  --data custom \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 21 \
+  --dec_in 21 \
+  --c_out 21 \
+  --des 'Weather fine-tune' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 1 \
+  --no_use_gpu \
+  --freq t \
+  --pretrained_checkpoint "$CHECKPOINT"
+
+  python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/weather/ \
+  --data_path weather.csv \
+  --model_id Weather_96_96_finetune_seed2 \
+  --model PatchTST \
+  --data custom \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 21 \
+  --dec_in 21 \
+  --c_out 21 \
+  --des 'Weather fine-tune' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 2 \
+  --no_use_gpu \
+  --freq t \
+  --pretrained_checkpoint "$CHECKPOINT"
+
+  python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/weather/ \
+  --data_path weather.csv \
+  --model_id Weather_96_96_finetune_seed3 \
+  --model PatchTST \
+  --data custom \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 21 \
+  --dec_in 21 \
+  --c_out 21 \
+  --des 'Weather fine-tune' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 3 \
+  --no_use_gpu \
+  --freq t \
+  --pretrained_checkpoint "$CHECKPOINT"

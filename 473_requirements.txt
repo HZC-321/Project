@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.6.0+cpu
+numpy==2.1.2
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2
+sktime==0.40.1
+einops==0.8.1
+local-attention==1.11.2
+reformer-pytorch==1.4.4
+matplotlib==3.10.8
+sympy==1.13.1
+PyWavelets==1.9.0
+tqdm==4.66.5
+patool==4.0.3

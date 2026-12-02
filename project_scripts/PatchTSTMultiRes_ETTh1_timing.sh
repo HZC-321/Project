@@ -1,0 +1,175 @@
+export CUDA_VISIBLE_DEVICES=0
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_1_Patch_16_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 1 \
+  --no_use_gpu \
+  --patch_lens 16 32
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_2_Patch_16_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 2 \
+  --no_use_gpu \
+  --patch_lens 16 32
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_3_Patch_16_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 3 \
+  --no_use_gpu \
+  --patch_lens 16 32
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_1_Patch_8_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 1 \
+  --no_use_gpu \
+  --patch_lens 8 32
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_2_Patch_8_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 2 \
+  --no_use_gpu \
+  --patch_lens 8 32
+
+python -u run.py \
+  --task_name long_term_forecast \
+  --is_training 0 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTh1.csv \
+  --model_id ETTh1_96_96_3_Patch_8_32 \
+  --model PatchTSTMultiRes \
+  --data ETTh1 \
+  --features M \
+  --seq_len 96 \
+  --label_len 48 \
+  --pred_len 96 \
+  --e_layers 3 \
+  --d_layers 1 \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --des 'Horizon 96' \
+  --n_heads 4 \
+  --itr 1 \
+  --d_model 16 \
+  --d_ff 128 \
+  --dropout 0.2 \
+  --num_workers 0 \
+  --seed 3 \
+  --no_use_gpu \
+  --patch_lens 8 32
