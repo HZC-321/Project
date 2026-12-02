@@ -5,6 +5,7 @@ Run individual script:
 ```bash
 bash project_scripts/(file name).sh
 ```
+Note: Weather_Finetune.sh can only be ran after a checkpoint is made by running PatchTST_ETTh1_baseline.sh
 
 Run all:
 ```bash
