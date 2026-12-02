@@ -3,7 +3,7 @@ Scripts used to obtain results can be found in project_scripts.
 
 Run individual script:
 ```bash
-bash (file name).sh
+bash project_scripts/(file name).sh
 ```
 
 Run all:
